@@ -7,6 +7,11 @@
 -- pattern that fails over and over surfaces as one row with a count and a sample
 -- command. That row is the raw material for a candidate guard rule.
 --
+-- Note: this query returns EVERY failing tool. bin/derive_rules.py then drops
+-- read-only/context tools (Read, Skill, Glob, Grep, …) before proposing rules — their
+-- failures are ordinary agent behaviour, not rule material. If you run this SQL by
+-- hand, expect those rows here; that is the raw view, not the candidate list.
+--
 -- Normalization collapses digits -> #, quoted strings -> 'S', and whitespace, so
 -- "database \"foo\" does not exist" and "database \"bar\" does not exist" cluster
 -- together. Tune the interval and the HAVING threshold to taste.

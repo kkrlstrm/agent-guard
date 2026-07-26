@@ -35,6 +35,24 @@ You can also run the query by hand to eyeball the clusters first:
 psql "$NEON_CC_LOGGER_URL" -f sql/recurring_failures.sql
 ```
 
+### Read-only and context tools are skipped
+
+A logger may capture tools that exist for *attribution* rather than for action —
+cc-logger records `Read` and `Skill` so you can tell which instruction, memory, or
+skill a run actually loaded. Their failures are not rule material: a `Read` that
+misses is the agent probing whether a file exists, not a failure mode worth guarding.
+They are also high-volume enough to clear the threshold in any window, so left in they
+would put the same "tool surface Read failed 47x" candidate in front of you every
+single review — spending exactly the attention this tool exists to conserve.
+
+`Read`, `Skill`, `Glob`, `Grep`, `TodoWrite` and `NotebookRead` are therefore excluded
+by default. Adjust per run:
+
+```bash
+--exclude-tool SomeNoisyTool     # add one
+--include-tool Read              # derive on a default-excluded tool anyway
+```
+
 ## From a JSONL log (zero dependencies)
 
 No cc-logger? Point it at any newline-delimited JSON log of tool calls. A line needs
