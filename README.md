@@ -1,14 +1,14 @@
 # agent-guard
 
 <!-- portfolio-status -->
-**Status:** Production-used — I run this against my own live agent workflows. · **Layer:** Execution controls · **[Portfolio map ›](https://github.com/kkrlstrm)**
+**Status:** Production-used — I run this against my own live agent workflows. · **Layer:** Policy and guardrails · **[Portfolio map ›](https://github.com/kkrlstrm)**
 
 > **Now part of [callusguard](https://github.com/kkrlstrm/callusguard).**
 > agent-guard is the `guard` stage of a five-stage loop — `record → derive → guard → verify → prune`.
 > callusguard adds the two stages this repo does not cover — scope verification
 > (`callus scope verify`) and **pruning** rules that have stopped firing (`callus guard prune`)
 > — and ships all five for Codex as well as Claude Code, as one install. This repo stays up and
-> works; callusguard is where the loop closes.
+> works; callusguard is the maintained guardrail package; the wider learning loop, which also proposes skills, sub-agents and routes and measures each change against a control, continues in [runtune](https://github.com/kkrlstrm/runtune).
 
 **Runtime controls for Claude Code, derived from your own agent telemetry.**
 
